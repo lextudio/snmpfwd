@@ -16,16 +16,16 @@ from pysnmp.error import PySnmpError
 from pysnmp.entity import engine, config
 from pysnmp.entity.rfc3413 import cmdrsp, ntfrcv, context
 from pysnmp.proto.proxy import rfc2576
-from pysnmp.carrier.asynsock.dgram import udp
+from pysnmp.carrier.asyncio.dgram import udp
 try:
-    from pysnmp.carrier.asynsock.dgram import udp6
+    from pysnmp.carrier.asyncio.dgram import udp6
 except ImportError:
     udp6 = None
 try:
-    from pysnmp.carrier.asynsock.dgram import unix
+    from pysnmp.carrier.asyncio.dgram import unix
 except ImportError:
     unix = None
-from pysnmp.carrier.asynsock.dispatch import AsynsockDispatcher
+from pysnmp.carrier.asyncio.dispatch import AsyncioDispatcher
 from pysnmp.proto import rfc1157, rfc1902, rfc1905
 from pysnmp.proto.api import v1, v2c
 from pyasn1 import debug as pyasn1_debug
@@ -591,9 +591,9 @@ Software documentation and support at https://www.pysnmp.com/snmpfwd/
     trunkIdMap = {}
     engineIdMap = {}
 
-    transportDispatcher = AsynsockDispatcher()
+    transportDispatcher = AsyncioDispatcher()
     transportDispatcher.registerRoutingCbFun(lambda td, t, d: td)
-    transportDispatcher.setSocketMap()  # use global asyncore socket map
+    # transportDispatcher.setSocketMap()  # use global asyncore socket map
 
     #
     # Initialize plugin modules
