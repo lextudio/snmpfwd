@@ -1,6 +1,6 @@
 
-System configuration
-====================
+Configuration
+=============
 
 The SNMP Proxy Forwarder system consists of two daemons - client and server. Each
 accepts a few command-line options and configuration files.
@@ -14,8 +14,8 @@ Client and server daemons share the same set of command-line options:
 
 .. code-block:: bash
 
-    $ snmpfwd-server.py --help
-    Usage: snmpfwd-server.py
+    $ snmpfwd-server --help
+    Usage: snmpfwd-server
         [--help]
         [--version]
         [--debug-snmp=<options>]

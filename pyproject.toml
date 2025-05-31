@@ -1,10 +1,14 @@
-[tool.poetry]
+[project]
 name = "snmpfwd"
 version = "0.4.5"
 description = "SNMP Proxy Forwarder can act as an application-level firewall or SNMP protocol translator that let SNMPv1/v2c entities to talk to SNMPv3 ones or vice-versa."
-authors = ["Ilya Etingof <etingof@gmail.com>", "LeXtudio Inc. <support@lextudio.com>"]
-license = "BSD-2-Clause"
-repository = "https://github.com/lextudio/snmpfwd"
+authors = [
+    {name = "Ilya Etingof", email = "etingof@gmail.com"},
+    {name = "LeXtudio Inc.", email = "support@lextudio.com"}
+]
+license = {text = "BSD-2-Clause"}
+readme = "README.md"
+requires-python = ">=3.9"
 classifiers = [
     "Development Status :: 5 - Production/Stable",
     "Environment :: Console",
@@ -20,38 +24,43 @@ classifiers = [
     "Topic :: System :: Monitoring",
     "Topic :: System :: Networking :: Monitoring"
 ]
-readme = "README.md"
-
-packages = [
-    { include = "snmpfwd" },
+dependencies = [
+    "pysnmp>=6.2.0,<7.0.0"
 ]
-include = ["docs", "tests", "examples"]
 
+[project.optional-dependencies]
+dev = [
+    "codecov>=2.1.12",
+    "pytest>=6.2.5",
+    "pytest-codecov>=0.4.0",
+    "Sphinx>=5.0.0",
+    "sphinx-copybutton>=0.5.2",
+    "sphinx-sitemap-lextudio>=2.5.2",
+    "furo>=2023.1.1",
+    "sphinx-notfound-page>=1.0.0",
+    "pre-commit==2.21.0",
+    "bump2version>=1.0.1",
+    "ruff>=0.11.7",
+]
 
-[tool.poetry.dependencies]
-python = "^3.9"
-pysnmp = "^6.2.0"
+[project.urls]
+Repository = "https://github.com/lextudio/snmpfwd"
 
-[tool.poetry.dev-dependencies]
-codecov = "^2.1.12"
-pytest = "^6.2.5"
-pytest-codecov = "^0.4.0"
-Sphinx = "^5.0.0"
-sphinx-copybutton = "^0.5.2"
-sphinx-sitemap-lextudio = "^2.5.2"
-furo = "^2023.1.1"
-sphinx-notfound-page = "^1.0.0"
-
-[tool.poetry_bumpversion.file."snmpfwd/__init__.py"]
-
-[tool.poetry_bumpversion.file."docs/source/conf.py"]
-search = "release = '{current_version}'"
-replace = "release = '{new_version}'"
-
-[build-system]
-requires = ["poetry-core>=1.0.0"]
-build-backend = "poetry.core.masonry.api"
-
-[tool.poetry.scripts]
+[project.scripts]
 snmpfwd-client = "snmpfwd.scripts.snmpfwdclient:main"
 snmpfwd-server = "snmpfwd.scripts.snmpfwdserver:main"
+
+[tool.flit.sdist]
+exclude = [
+    "tests/",
+    "docs/",
+    "examples/"
+]
+
+[build-system]
+requires = ["flit_core >=3.2,<4"]
+build-backend = "flit_core.buildapi"
+
+[tool.ruff]
+lint.ignore = ["F401", "F403", "F405"]
+preview = true
