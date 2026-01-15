@@ -9,7 +9,7 @@ SNMP Proxy Forwarder
 
 The SNMP Proxy Forwarder tool works as an application-level proxy with a built-in
 SNMP message router. SNMP forwarder design features split client/server operation
-that promotes having one part of the system in DMZ while other part is 
+that promotes having one part of the system in DMZ while other part is
 facing the Internet. Message routing can be programmed via a declarative
 mini-language.
 
@@ -64,5 +64,5 @@ post your question [on Stack Overflow](https://stackoverflow.com/questions/ask).
 Finally, your PRs are warmly welcome! ;-)
 
 Copyright (c) 2014-2019, [Ilya Etingof](mailto:etingof@gmail.com).
-Copyright (c) 2022, [LeXtudio Inc.](mailto:support@lextudio.com).
+Copyright (c) 2022-2026, [LeXtudio Inc.](mailto:support@lextudio.com).
 All rights reserved.
